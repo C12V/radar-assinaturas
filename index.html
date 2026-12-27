@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radar de Assinaturas</title>
+  <link rel="stylesheet" href="css/radar.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Radar de Assinaturas</h1>
+      <p class="subtitle">Controle de servicos recorrentes, projecao anual e simulador de cortes</p>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="btn-export-ics" class="btn btn-secondary">Baixar lembretes (.ics)</button>
+      <button type="button" id="btn-export-json" class="btn btn-secondary">Backup JSON</button>
+      <label class="btn btn-secondary file-label" for="input-import">Importar JSON</label>
+      <input type="file" id="input-import" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-grid">
+      <div class="card stat">
+        <span class="label">Custo mensal normalizado</span>
+        <strong id="stat-monthly">R$ 0,00</strong>
+      </div>
+      <div class="card stat">
+        <span class="label">Projecao em 12 meses</span>
+        <strong id="stat-yearly">R$ 0,00</strong>
+      </div>
+      <div class="card stat highlight">
+        <span class="label">Economia anual (Simular Cortes)</span>
+        <strong id="stat-savings">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Nova assinatura</h2>
+        <form id="form-sub" class="stack-form">
+          <label>
+            Servico
+            <input type="text" id="sub-name" required maxlength="60" placeholder="Ex.: Servico de streaming">
+          </label>
+          <div class="row-2">
+            <label>
+              Valor (R$)
+              <input type="number" id="sub-price" min="0.01" step="0.01" required placeholder="39.90">
+            </label>
+            <label>
+              Ciclo
+              <select id="sub-cycle">
+                <option value="mensal">Mensal</option>
+                <option value="trimestral">Trimestral</option>
+                <option value="anual">Anual</option>
+              </select>
+            </label>
+          </div>
+          <div class="row-2">
+            <label>
+              Categoria
+              <select id="sub-category">
+                <option value="Streaming">Streaming</option>
+                <option value="Nuvem">Nuvem</option>
+                <option value="Musica">Musica</option>
+                <option value="Academia">Academia</option>
+                <option value="Apps">Apps</option>
+              </select>
+            </label>
+            <label>
+              Dia de cobranca
+              <input type="number" id="sub-day" min="1" max="31" value="10" required>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">Adicionar assinatura</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Gasto mensal por categoria</h2>
+        <div id="chart-wrap" class="svg-wrap"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>Assinaturas cadastradas</h2>
+          <p class="muted">Marque itens no modo Simular Cortes para ver quanto sobra no ano.</p>
+        </div>
+        <button type="button" id="btn-toggle-sim" class="btn btn-secondary btn-small">Simular Cortes: Desativado</button>
+      </div>
+      <div class="table-wrap">
+        <table class="sub-table">
+          <thead>
+            <tr>
+              <th class="col-cut">Corte</th>
+              <th>Servico</th>
+              <th>Categoria</th>
+              <th>Ciclo</th>
+              <th>Valor</th>
+              <th>Mensal equiv.</th>
+              <th>Cobranca</th>
+              <th>Acoes</th>
+            </tr>
+          </thead>
+          <tbody id="sub-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/calc.js"></script>
+  <script src="js/ics-alert.js"></script>
+  <script src="js/chart-svg.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
