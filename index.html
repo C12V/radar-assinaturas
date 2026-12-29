@@ -7,110 +7,114 @@
   <link rel="stylesheet" href="css/radar.css">
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <h1>Radar de Assinaturas</h1>
-      <p class="subtitle">Controle de servicos recorrentes, projecao anual e simulador de cortes</p>
-    </div>
-    <div class="topbar-actions">
-      <button type="button" id="btn-export-ics" class="btn btn-secondary">Baixar lembretes (.ics)</button>
-      <button type="button" id="btn-export-json" class="btn btn-secondary">Backup JSON</button>
-      <label class="btn btn-secondary file-label" for="input-import">Importar JSON</label>
-      <input type="file" id="input-import" accept="application/json,.json" hidden>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="summary-grid">
-      <div class="card stat">
-        <span class="label">Custo mensal normalizado</span>
-        <strong id="stat-monthly">R$ 0,00</strong>
-      </div>
-      <div class="card stat">
-        <span class="label">Projecao em 12 meses</span>
-        <strong id="stat-yearly">R$ 0,00</strong>
-      </div>
-      <div class="card stat highlight">
-        <span class="label">Economia anual (Simular Cortes)</span>
-        <strong id="stat-savings">R$ 0,00</strong>
-      </div>
-    </section>
-
-    <section class="grid-2">
-      <div class="card">
-        <h2>Nova assinatura</h2>
-        <form id="form-sub" class="stack-form">
-          <label>
-            Servico
-            <input type="text" id="sub-name" required maxlength="60" placeholder="Ex.: Servico de streaming">
-          </label>
-          <div class="row-2">
-            <label>
-              Valor (R$)
-              <input type="number" id="sub-price" min="0.01" step="0.01" required placeholder="39.90">
-            </label>
-            <label>
-              Ciclo
-              <select id="sub-cycle">
-                <option value="mensal">Mensal</option>
-                <option value="trimestral">Trimestral</option>
-                <option value="anual">Anual</option>
-              </select>
-            </label>
-          </div>
-          <div class="row-2">
-            <label>
-              Categoria
-              <select id="sub-category">
-                <option value="Streaming">Streaming</option>
-                <option value="Nuvem">Nuvem</option>
-                <option value="Musica">Musica</option>
-                <option value="Academia">Academia</option>
-                <option value="Apps">Apps</option>
-              </select>
-            </label>
-            <label>
-              Dia de cobranca
-              <input type="number" id="sub-day" min="1" max="31" value="10" required>
-            </label>
-          </div>
-          <button type="submit" class="btn btn-primary">Adicionar assinatura</button>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2>Gasto mensal por categoria</h2>
-        <div id="chart-wrap" class="svg-wrap"></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <h2>Assinaturas cadastradas</h2>
-          <p class="muted">Marque itens no modo Simular Cortes para ver quanto sobra no ano.</p>
+  <div class="statement-shell">
+    <article class="statement-paper">
+      <header class="statement-header">
+        <div class="statement-brand">
+          <span class="doc-kicker">Demonstrativo de Recorrentes · Auditoria Pessoal</span>
+          <h1>Radar de Assinaturas</h1>
+          <p class="subtitle">Controle de serviços recorrentes, projeção anual e simulador de cortes</p>
         </div>
-        <button type="button" id="btn-toggle-sim" class="btn btn-secondary btn-small">Simular Cortes: Desativado</button>
-      </div>
-      <div class="table-wrap">
-        <table class="sub-table">
-          <thead>
-            <tr>
-              <th class="col-cut">Corte</th>
-              <th>Servico</th>
-              <th>Categoria</th>
-              <th>Ciclo</th>
-              <th>Valor</th>
-              <th>Mensal equiv.</th>
-              <th>Cobranca</th>
-              <th>Acoes</th>
-            </tr>
-          </thead>
-          <tbody id="sub-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+        <div class="header-actions">
+          <button type="button" id="btn-export-ics" class="btn btn-secondary">Lembretes (.ics)</button>
+          <button type="button" id="btn-export-json" class="btn btn-secondary">Backup JSON</button>
+          <label class="btn btn-secondary file-label" for="input-import">Importar JSON</label>
+          <input type="file" id="input-import" accept="application/json,.json" hidden>
+        </div>
+      </header>
+
+      <section class="totals-bar" aria-label="Resumo da fatura">
+        <div class="total-item">
+          <span class="label">Custo mensal normalizado</span>
+          <strong id="stat-monthly" class="mono-num">R$ 0,00</strong>
+        </div>
+        <div class="total-item">
+          <span class="label">Projeção em 12 meses</span>
+          <strong id="stat-yearly" class="mono-num">R$ 0,00</strong>
+        </div>
+        <div class="total-item total-savings">
+          <span class="label">Economia anual (Simular Cortes)</span>
+          <strong id="stat-savings" class="mono-num">R$ 0,00</strong>
+        </div>
+      </section>
+
+      <section class="split-band">
+        <div class="band-col">
+          <h2>Lançar assinatura</h2>
+          <form id="form-sub" class="stack-form">
+            <label>
+              Serviço
+              <input type="text" id="sub-name" required maxlength="60" placeholder="Ex.: Serviço de streaming">
+            </label>
+            <div class="row-2">
+              <label>
+                Valor (R$)
+                <input type="number" id="sub-price" min="0.01" step="0.01" required placeholder="39.90">
+              </label>
+              <label>
+                Ciclo
+                <select id="sub-cycle">
+                  <option value="mensal">Mensal</option>
+                  <option value="trimestral">Trimestral</option>
+                  <option value="anual">Anual</option>
+                </select>
+              </label>
+            </div>
+            <div class="row-2">
+              <label>
+                Categoria
+                <select id="sub-category">
+                  <option value="Streaming">Streaming</option>
+                  <option value="Nuvem">Nuvem</option>
+                  <option value="Música">Música</option>
+                  <option value="Academia">Academia</option>
+                  <option value="Apps">Apps</option>
+                </select>
+              </label>
+              <label>
+                Dia de cobrança
+                <input type="number" id="sub-day" min="1" max="31" value="10" required>
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">Registrar item</button>
+          </form>
+        </div>
+
+        <div class="band-col band-col-chart">
+          <h2>Distribuição mensal por categoria</h2>
+          <p class="muted">Equivalência mensal calculada sobre cada ciclo de cobrança.</p>
+          <div id="chart-wrap" class="svg-wrap"></div>
+        </div>
+      </section>
+
+      <section class="ledger-band">
+        <div class="section-head">
+          <div>
+            <h2>Assinaturas cadastradas</h2>
+            <p class="muted">Ative o modo Simular Cortes para marcar itens e auditar a economia no ano.</p>
+          </div>
+          <button type="button" id="btn-toggle-sim" class="btn btn-secondary btn-small">Simular Cortes: Desativado</button>
+        </div>
+        <div class="table-wrap">
+          <table class="sub-table">
+            <thead>
+              <tr>
+                <th class="col-cut">Corte</th>
+                <th>Serviço</th>
+                <th>Categoria</th>
+                <th>Ciclo</th>
+                <th class="num-col">Valor</th>
+                <th class="num-col">Mensal equiv.</th>
+                <th>Cobrança</th>
+                <th class="act-col">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="sub-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
