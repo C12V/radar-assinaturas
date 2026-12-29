@@ -4,19 +4,24 @@
   const STORAGE_KEY = "radar_assinaturas_v1";
   const MAX_IMPORT_BYTES = 1024 * 1024;
   const VALID_CYCLES = new Set(["mensal", "trimestral", "anual"]);
-  const VALID_CATS = new Set(["Streaming", "Nuvem", "Musica", "Academia", "Apps"]);
+  const VALID_CATS = new Set(["Streaming", "Nuvem", "Música", "Academia", "Apps"]);
 
   function defaultSubs() {
     return [
-      { id: "sub-1", name: "Streaming Video", price: 39.90, cycle: "mensal", category: "Streaming", billingDay: 12 },
-      { id: "sub-2", name: "Plano Musica", price: 21.90, cycle: "mensal", category: "Musica", billingDay: 5 },
+      { id: "sub-1", name: "Streaming Vídeo", price: 39.90, cycle: "mensal", category: "Streaming", billingDay: 12 },
+      { id: "sub-2", name: "Plano Música", price: 21.90, cycle: "mensal", category: "Música", billingDay: 5 },
       { id: "sub-3", name: "Armazenamento Nuvem", price: 119.90, cycle: "anual", category: "Nuvem", billingDay: 20 },
       { id: "sub-4", name: "Academia", price: 109.00, cycle: "mensal", category: "Academia", billingDay: 10 }
     ];
   }
 
+  function normalizeCategory(cat) {
+    if (cat === "Musica") return "Música";
+    return VALID_CATS.has(cat) ? cat : "Apps";
+  }
+
   function validateSubs(raw) {
-    if (!Array.isArray(raw)) throw new Error("JSON invalido.");
+    if (!Array.isArray(raw)) throw new Error("JSON inválido.");
     return raw.map(function (s) {
       if (!s || typeof s !== "object") return null;
       const name = typeof s.name === "string" ? s.name.trim().slice(0, 60) : "";
@@ -26,7 +31,7 @@
         name: name,
         price: Math.max(0.01, Number(s.price) || 0.01),
         cycle: VALID_CYCLES.has(s.cycle) ? s.cycle : "mensal",
-        category: VALID_CATS.has(s.category) ? s.category : "Apps",
+        category: normalizeCategory(s.category),
         billingDay: Math.max(1, Math.min(31, Math.floor(Number(s.billingDay) || 10)))
       };
     }).filter(Boolean);
@@ -106,21 +111,25 @@
       }
 
       const tdCat = document.createElement("td");
+      tdCat.className = "cat-cell";
       tdCat.textContent = sub.category;
 
       const tdCycle = document.createElement("td");
       tdCycle.textContent = sub.cycle;
 
       const tdPrice = document.createElement("td");
+      tdPrice.className = "num-cell";
       tdPrice.textContent = formatBRL(sub.price);
 
       const tdMonth = document.createElement("td");
+      tdMonth.className = "num-cell";
       tdMonth.textContent = formatBRL(window.RadarCalc.monthlyCost(sub));
 
       const tdDay = document.createElement("td");
       tdDay.textContent = "Dia " + sub.billingDay;
 
       const tdAct = document.createElement("td");
+      tdAct.className = "act-cell";
       const rm = document.createElement("button");
       rm.type = "button";
       rm.className = "btn btn-danger btn-small";
@@ -216,7 +225,7 @@
           persistAndRender();
           showToast("Backup importado.");
         } catch (err) {
-          showToast(err.message || "JSON invalido.");
+          showToast(err.message || "JSON inválido.");
         }
         e.target.value = "";
       };
